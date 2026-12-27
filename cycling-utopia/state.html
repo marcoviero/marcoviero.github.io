@@ -51,7 +51,7 @@
 <script src="https://unpkg.com/maplibre-gl@5.24.2/dist/maplibre-gl.js" integrity="sha384-X6kbdejl82fAIaiA17OIV7LfhWyT6rQvwuUjE6h1+vcrMM+DMjVkzy6lgHDrNksF" crossorigin="anonymous"></script>
 <script>
   // state.html?state=oregon. Only known names, since this becomes a file name.
-  const STATES = { california: "California", georgia: "Georgia", oregon: "Oregon", washington: "Washington" };
+  const STATES = { california: "California", georgia: "Georgia", oregon: "Oregon", pennsylvania: "Pennsylvania", washington: "Washington" };
   const asked = new URLSearchParams(location.search).get("state");
   const STATE = Object.hasOwn(STATES, asked) ? asked : "california";
   document.write(`<script src="state-data-${STATE}.js"><\/script>`);
