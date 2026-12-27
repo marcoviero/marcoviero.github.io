@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>cycling-utopia: the best cycling in a state</title>
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.24.2/dist/maplibre-gl.css" integrity="sha384-uTttxo/aOKbdE5RlD/SPzSDoDmNvGlUYPjONi2MN/b7c9HPSvW07OIuyP7uL6jxK" crossorigin="anonymous">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="state">
+<header>
+  <h1 id="heading"></h1>
+  <nav id="states" aria-label="State"></nav>
+  <p id="intro"></p>
+  <p id="old" hidden><strong>These are old scores.</strong> They were made before fast traffic, summer heat, gravel and variety were counted properly. New ones are on the way.</p>
+  <div id="choices"><nav id="views" aria-label="Which cells to rank"></nav><nav id="surface" aria-label="Road surface"></nav></div>
+</header>
+<main>
+  <section id="list" aria-label="Ranked regions">
+    <h2>Regions, by best cell</h2>
+    <ol id="regions"></ol>
+  </section>
+  <section id="mapbox">
+    <div id="map" role="region" aria-label="Map of cells colored by score"></div>
+    <div id="legend"></div>
+    <div id="tip" hidden></div>
+  </section>
+  <section id="detail" aria-live="polite">
+    <h2 id="title"></h2>
+    <p id="headline"></p>
+    <p id="reason"></p>
+    <div id="radar"></div>
+    <div id="rides"></div>
+  </section>
+</main>
+<section id="compare">
+  <h2>All regions</h2>
+  <p class="note" id="sorting" aria-live="polite"></p>
+  <div class="scroll"><table id="table"></table></div>
+  <p class="note">Good rides, where shown, is how many clearly different rides worth doing an average home has, out of the best three short and three long ones. At each distance, a home with only one good ride loses 20% of its score, and one with two loses 10%.</p>
+  <p class="note">A cell is a hexagon 5 km across. A region is a group of touching cells that are all ranked: among the best 300, or fewer in a small state.
+  Those cells are scored from up to 30 random homes; the paler ones only from 6, so treat them as rough.
+  Differences of a few hundredths don't mean much, least of all in empty country, where most of the best cells are nearly tied.</p>
+  <p class="note">The surface of many country roads isn't on record. The model then estimates it from the kind of road and what surrounds it, so some paved roads are missed and a few "paved" ones may be gravel.
+  Car speeds and most traffic numbers are estimates too, and the model knows nothing about house prices, shops or the cost of living somewhere remote.
+  It was shaped on one rider's view of a few places, and it fails its own test of spotting quiet connector roads better than road type does.
+  Roads stop at the state line, so places near a border may score too low.</p>
+  <p class="note">Roads © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, and the scored data is
+  available under the <a href="https://opendatacommons.org/licenses/odbl/">ODbL</a>. Also USGS 3DEP, NLCD, gridMET, FHWA HPMS, US Census Bureau and GHSL (European Commission, JRC).</p>
+</section>
+<script src="https://unpkg.com/maplibre-gl@5.24.2/dist/maplibre-gl.js" integrity="sha384-X6kbdejl82fAIaiA17OIV7LfhWyT6rQvwuUjE6h1+vcrMM+DMjVkzy6lgHDrNksF" crossorigin="anonymous"></script>
+<script>
+  // state.html?state=oregon. Only known names, since this becomes a file name.
+  const STATES = { california: "California", georgia: "Georgia", oregon: "Oregon", washington: "Washington" };
+  const asked = new URLSearchParams(location.search).get("state");
+  const STATE = Object.hasOwn(STATES, asked) ? asked : "california";
+  document.write(`<script src="state-data-${STATE}.js"><\/script>`);
+</script>
+<script src="common.js"></script>
+<script src="state.js"></script>
+</body>
+</html>
