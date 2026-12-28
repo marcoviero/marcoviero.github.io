@@ -39,6 +39,7 @@
   <p class="note" id="sorting" aria-live="polite"></p>
   <div class="scroll"><table id="table"></table></div>
   <p class="note">Good rides, where shown, is how many clearly different rides worth doing an average home has, out of the best three short and three long ones. At each distance, a home with only one good ride loses 20% of its score, and one with two loses 10%.</p>
+  <p class="note" id="loops">The rides listed favor loops: one that goes out and back on the same roads is moved down as if it scored 15% less. The number beside a ride is its own score, without that. A place's score comes from its best rides of any shape, so it can be a little higher than the loops listed suggest.</p>
   <p class="note">A cell is a hexagon 5 km across. A region is a group of touching cells that are all ranked: among the best 300, or fewer in a small state.
   Those cells are scored from up to 30 random homes; the paler ones only from 6, so treat them as rough.
   Differences of a few hundredths don't mean much, least of all in empty country, where most of the best cells are nearly tied.</p>
@@ -60,6 +61,7 @@
 </script>
 <script>
   document.getElementById("trial").hidden = !["haute-garonne", "liguria"].includes(STATE);
+  document.getElementById("loops").hidden = ["haute-garonne", "liguria"].includes(STATE);
   if (STATE === "haute-garonne") {
     document.getElementById("border").textContent = "Rides may cross into neighboring departments and Spain, but homes are only in Haute-Garonne. "
       + "This is a first trial in France. Its scores shouldn't be compared with American ones yet: the maps used here miss more hedges and garden trees, "

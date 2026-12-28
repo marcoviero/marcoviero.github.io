@@ -69,16 +69,18 @@ function showCell(i) {
 const surface = r => (r.gravel ? `, about ${r.gravel} km of gravel` : "") +
   (r.guessed >= 20 ? `, surface estimated for ${r.guessed}%` : "");
 
+// Older data doesn't say how much of a ride is on the same roads twice.
+const shape = r => r.repeated === undefined ? "" : r.repeated < .3 ? "Loop, " : r.repeated <= .8 ? "Partly a loop, " : "There and back, ";
 // Up to seven rides of each length. The chosen ones are on the map.
 function rides(cell, town) {
   return cell.rides.map((list, k) => {
     const what = k ? "long" : "short", i = make("i", { className: k ? "dash" : "" });
     i.style.borderColor = "var(--series-2)";
     const box = make("div", {}, make("p", { className: "keys" }, make("span", {}, i,
-      list.length > 1 ? `${list.length} ${what} rides, best first` : `A ${what} ride`)));
+      list.length > 1 ? `${list.length} ${what} rides, ${list[0].repeated === undefined ? "best first" : "best first, loops favored"}` : `A ${what} ride`)));
     if (!list.length) box.append(make("p", { textContent: "None found." }));
     list.forEach((r, n) => {
-      const pick = make("button", { className: "ride" }, `${r.km} km, ${r.climb} m of climbing, about ${r.stops} stops${surface(r)}`,
+      const pick = make("button", { className: "ride" }, `${shape(r)}${r.km} km, ${r.climb} m of climbing, about ${r.stops} stops${surface(r)}`,
         make("b", { textContent: two(r.score) }));
       pick.setAttribute("aria-pressed", n === state.ride[k]);
       pick.onclick = () => { state.ride[k] = n; update(); showCell(state.cell); };
