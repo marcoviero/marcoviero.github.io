@@ -39,7 +39,7 @@
   <p class="note" id="sorting" aria-live="polite"></p>
   <div class="scroll"><table id="table"></table></div>
   <p class="note">Good rides, where shown, is how many clearly different rides worth doing an average home has, out of the best three short and three long ones. At each distance, a home with only one good ride loses 20% of its score, and one with two loses 10%.</p>
-  <p class="note" id="loops">The rides listed favor loops: one that goes out and back on the same roads is moved down as if it scored 15% less. The number beside a ride is its own score, without that. A place's score comes from its best rides of any shape, so it can be a little higher than the loops listed suggest.</p>
+  <p class="note">The rides listed favor loops: one that goes out and back on the same roads is moved down as if it scored 15% less. The number beside a ride is its own score, without that. A place's score comes from its best rides of any shape, so it can be a little higher than the loops listed suggest.</p>
   <p class="note">A cell is a hexagon 5 km across. A region is a group of touching cells that are all ranked: among the best 300, or fewer in a small state.
   Those cells are scored from up to 30 random homes; the paler ones only from 6, so treat them as rough.
   Differences of a few hundredths don't mean much, least of all in empty country, where most of the best cells are nearly tied.</p>
@@ -53,15 +53,15 @@
 <script src="https://unpkg.com/maplibre-gl@5.24.2/dist/maplibre-gl.js" integrity="sha384-X6kbdejl82fAIaiA17OIV7LfhWyT6rQvwuUjE6h1+vcrMM+DMjVkzy6lgHDrNksF" crossorigin="anonymous"></script>
 <script>
   // state.html?state=oregon. Only known names, since this becomes a file name.
-  const STATES = { california: "California", georgia: "Georgia", oregon: "Oregon", pennsylvania: "Pennsylvania",
-    washington: "Washington", "haute-garonne": "Haute-Garonne, France", liguria: "Liguria, Italy" };
+  const STATES = { california: "California", georgia: "Georgia", oregon: "Oregon", pennsylvania: "Pennsylvania", washington: "Washington",
+    "haute-garonne": "Haute-Garonne, France", "hautes-pyrenees-gers": "Hautes-Pyrénées and Gers, France",
+    "ariege-aude-tarn": "Ariège, Aude and Tarn, France", liguria: "Liguria, Italy", piedmont: "Piedmont, Italy" };
   const asked = new URLSearchParams(location.search).get("state");
   const STATE = Object.hasOwn(STATES, asked) ? asked : "california";
   document.write(`<script src="state-data-${STATE}.js"><\/script>`);
 </script>
 <script>
-  document.getElementById("trial").hidden = !["haute-garonne", "liguria"].includes(STATE);
-  document.getElementById("loops").hidden = ["haute-garonne", "liguria"].includes(STATE);
+  document.getElementById("trial").hidden = ["california", "georgia", "oregon", "pennsylvania", "washington"].includes(STATE);
   if (STATE === "haute-garonne") {
     document.getElementById("border").textContent = "Rides may cross into neighboring departments and Spain, but homes are only in Haute-Garonne. "
       + "This is a first trial in France. Its scores shouldn't be compared with American ones yet: the maps used here miss more hedges and garden trees, "
@@ -69,6 +69,31 @@
     document.getElementById("sources").textContent = "Also IGN (RGE ALTI and CORINE Land Cover), CNIG and SCNE Spain (CC BY 4.0 scne.es), "
       + "Copernicus Land Monitoring Service (tree cover and imperviousness), E-OBS from the Copernicus Climate Data Store and ECA&D (CC BY 4.0), "
       + "the Haute-Garonne department's traffic counts (Licence Ouverte), geo.api.gouv.fr and GHSL (European Commission, JRC). All were adapted.";
+  }
+  const FRENCH = "Also IGN (RGE ALTI), CNIG and SCNE Spain (CC BY 4.0 scne.es), "
+    + "Copernicus Land Monitoring Service (CORINE Land Cover, tree cover and imperviousness), E-OBS from the Copernicus Climate Data Store and ECA&D (CC BY 4.0), ";
+  if (STATE === "hautes-pyrenees-gers") {
+    document.getElementById("border").textContent = "Rides may cross into neighboring departments and Spain, but homes are only in Hautes-Pyrénées and Gers. "
+      + "Its scores shouldn't be compared with American ones yet: the maps used here miss more hedges and garden trees. "
+      + "Traffic estimates matched the counts on main roads in Hautes-Pyrénées. Small roads there could hardly be checked, and no counts were found for Gers. The climbing shown for rides is roughly 17% too high.";
+    document.getElementById("sources").textContent = FRENCH
+      + "traffic counts from the Hautes-Pyrénées, Haute-Garonne and Pyrénées-Atlantiques departments (Licence Ouverte), geo.api.gouv.fr and GHSL (European Commission, JRC). All were adapted.";
+  }
+  if (STATE === "ariege-aude-tarn") {
+    document.getElementById("border").textContent = "Rides may cross into neighboring departments and Spain, but homes are only in Ariège, Aude and Tarn. "
+      + "Its scores shouldn't be compared with American ones yet: the maps used here miss more hedges and garden trees. "
+      + "Traffic estimates matched the counts in Aude, on small roads too. No counts were found for Ariège and Tarn. The climbing shown for rides is roughly 11% too high.";
+    document.getElementById("sources").textContent = FRENCH
+      + "traffic counts from the Aude and Haute-Garonne departments (Licence Ouverte), geo.api.gouv.fr and GHSL (European Commission, JRC). All were adapted.";
+  }
+  if (STATE === "piedmont") {
+    document.getElementById("border").textContent = "Rides may cross into France, Switzerland and neighboring Italian regions, but homes are only in Piedmont. "
+      + "Its scores shouldn't be compared with American ones yet: the maps used here miss more hedges and garden trees. "
+      + "On most main roads traffic comes from the region's own traffic model for 2023. On the others it uses settings from France, which failed a check against that model: "
+      + "right on average, but far off on many single roads. The climbing shown for rides is roughly 17% too high.";
+    document.getElementById("sources").textContent = "Also Regione Piemonte (traffic on BDTRE roads, CC BY 4.0), TINITALY 1.1 (INGV, CC BY 4.0), IGN (RGE ALTI), swisstopo (swissALTI3D), "
+      + "Copernicus Land Monitoring Service (CORINE Land Cover, tree cover and imperviousness), E-OBS from the Copernicus Climate Data Store and ECA&D (CC BY 4.0), "
+      + "ISTAT (CC BY 4.0) and GHSL (European Commission, JRC). All were adapted.";
   }
   if (STATE === "liguria") {
     document.getElementById("border").textContent = "Rides may cross into France and neighboring Italian regions, but homes are only in Liguria. "
