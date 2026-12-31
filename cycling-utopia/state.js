@@ -189,7 +189,7 @@ function update() {
   detail();
 }
 
-document.title = $("heading").textContent = "The best cycling in " + STATES[STATE];
+document.title = $("heading").textContent = "The best cycling in " + (STATE.startsWith("pyrenees-") ? "the " : "") + STATES[STATE];
 Object.entries(STATES).forEach(([id, name]) => {
   const link = make("a", { href: "state.html?state=" + id, textContent: name });
   if (id === STATE) link.setAttribute("aria-current", "page");
