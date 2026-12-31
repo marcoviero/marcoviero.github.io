@@ -55,7 +55,8 @@
   // state.html?state=oregon. Only known names, since this becomes a file name.
   const STATES = { california: "California", georgia: "Georgia", oregon: "Oregon", pennsylvania: "Pennsylvania", washington: "Washington",
     "haute-garonne": "Haute-Garonne, France", "hautes-pyrenees-gers": "Hautes-Pyrénées and Gers, France",
-    "ariege-aude-tarn": "Ariège, Aude and Tarn, France", liguria: "Liguria, Italy", piedmont: "Piedmont, Italy" };
+    "ariege-aude-tarn": "Ariège, Aude and Tarn, France", liguria: "Liguria, Italy", piedmont: "Piedmont, Italy",
+    gironde: "Gironde, France" };
   const asked = new URLSearchParams(location.search).get("state");
   const STATE = Object.hasOwn(STATES, asked) ? asked : "california";
   document.write(`<script src="state-data-${STATE}.js"><\/script>`);
@@ -72,6 +73,16 @@
   }
   const FRENCH = "Also IGN (RGE ALTI), CNIG and SCNE Spain (CC BY 4.0 scne.es), "
     + "Copernicus Land Monitoring Service (CORINE Land Cover, tree cover and imperviousness), E-OBS from the Copernicus Climate Data Store and ECA&D (CC BY 4.0), ";
+  if (STATE === "gironde") {
+    document.getElementById("border").textContent = "Gironde is the department around Bordeaux. Rides may cross into neighboring departments, but homes are only in Gironde. "
+      + "Its scores shouldn't be compared with the other maps yet. It is the only one here that counts wind, which lowers its scores, and the maps used in Europe miss more hedges and garden trees than the American ones. "
+      + "Traffic estimates passed a check against counts in and around Bordeaux, but on small streets they were about 40% too low. No counts were found for the rest of Gironde. "
+      + "The climbing shown for rides is roughly 27% too high. On the coast it is many small dunes, not hills. "
+      + "Good days leave out days with an average wind of 22 km/h or more. The wind map used misses some of them, most of all on capes, summits and passes.";
+    document.getElementById("sources").textContent = "Also IGN (RGE ALTI), CNIG and SCNE Spain (CC BY 4.0 scne.es), "
+      + "Copernicus Land Monitoring Service (CORINE Land Cover, tree cover and imperviousness), E-OBS from the Copernicus Climate Data Store and ECA&D (CC BY 4.0), "
+      + "traffic counts from Bordeaux Métropole (Licence Ouverte), geo.api.gouv.fr and GHSL (European Commission, JRC). All were adapted.";
+  }
   if (STATE === "hautes-pyrenees-gers") {
     document.getElementById("border").textContent = "Rides may cross into neighboring departments and Spain, but homes are only in Hautes-Pyrénées and Gers. "
       + "Its scores shouldn't be compared with American ones yet: the maps used here miss more hedges and garden trees. "
