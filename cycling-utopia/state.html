@@ -56,7 +56,7 @@
   const STATES = { california: "California", georgia: "Georgia", oregon: "Oregon", pennsylvania: "Pennsylvania", washington: "Washington",
     "pyrenees-west": "Western Pyrenees, France", "pyrenees-center": "Central Pyrenees, France", "pyrenees-east": "Eastern Pyrenees, France",
     gironde: "Gironde, France", "rhone-ain-isere": "Rhône, Ain and Isère (Lyon), France", alsace: "Alsace (Strasbourg), France",
-    liguria: "Liguria, Italy", piedmont: "Piedmont, Italy" };
+    liguria: "Liguria, Italy", piedmont: "Piedmont, Italy", "bologna-modena": "Bologna and Modena, Italy" };
   // Maps that were joined into the Pyrenees ones, so old links still work.
   const MOVED = { "haute-garonne": "pyrenees-center", "hautes-pyrenees-gers": "pyrenees-center", "ariege-aude-tarn": "pyrenees-east" };
   const wanted = new URLSearchParams(location.search).get("state");
@@ -122,6 +122,15 @@
     document.getElementById("sources").textContent = "Also IGN (RGE ALTI), LGL Baden-Württemberg (www.lgl-bw.de) and GeoBasis-DE / LVermGeoRP (dl-de/by-2-0), swisstopo (swissALTI3D), "
       + "Copernicus Land Monitoring Service (CORINE Land Cover, tree cover and imperviousness), E-OBS from the Copernicus Climate Data Store and ECA&D (CC BY 4.0), "
       + "traffic counts from the Grand Est region (Licence Ouverte), geo.api.gouv.fr and GHSL (European Commission, JRC). All were adapted.";
+  }
+  if (STATE === "bologna-modena") {
+    document.getElementById("border").textContent = "These are the provinces of Bologna and Modena. Rides may cross into neighboring provinces and regions, including Tuscany, but homes are only in Bologna and Modena. "
+      + "The scores shouldn't be compared with American ones yet: the maps used here miss more hedges and garden trees, and American weather leaves out wind. "
+      + "Traffic uses settings from France. They matched the region's counts on main roads, but failed a check on small streets in the city of Bologna, where they were about 40% too low. Small country roads could hardly be checked. "
+      + "The climbing shown for rides is roughly 34% too high." + WIND + " It wasn't checked in Italy.";
+    document.getElementById("sources").textContent = "Also TINITALY 1.1 (INGV, CC BY 4.0), "
+      + "Copernicus Land Monitoring Service (CORINE Land Cover, tree cover and imperviousness), E-OBS from the Copernicus Climate Data Store and ECA&D (CC BY 4.0), "
+      + "traffic counts from Comune di Bologna (CC BY 4.0) and Regione Emilia-Romagna, ISTAT (CC BY 4.0) and GHSL (European Commission, JRC). All were adapted.";
   }
   if (STATE === "piedmont") {
     document.getElementById("border").textContent = "Rides may cross into France, Switzerland and neighboring Italian regions, but homes are only in Piedmont. "
