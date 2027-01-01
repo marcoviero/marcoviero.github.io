@@ -10,7 +10,7 @@
 <body class="state">
 <header>
   <h1 id="heading"></h1>
-  <nav id="states" aria-label="State"></nav>
+  <p id="pick"><label for="place">Choose a place</label> <select id="place"></select></p>
   <p id="intro"></p>
   <p id="old" hidden><strong>These are old scores.</strong> They were made before fast traffic, summer heat, gravel and variety were counted properly. New ones are on the way.</p>
   <p id="trial" hidden><strong>This is a first trial in Europe.</strong> Don't compare its scores with the American ones: the data behind them is different. The notes at the bottom say how.</p>
@@ -52,14 +52,14 @@
 </section>
 <script src="https://unpkg.com/maplibre-gl@5.24.2/dist/maplibre-gl.js" integrity="sha384-X6kbdejl82fAIaiA17OIV7LfhWyT6rQvwuUjE6h1+vcrMM+DMjVkzy6lgHDrNksF" crossorigin="anonymous"></script>
 <script>
-  // state.html?state=oregon. Only known names, since this becomes a file name.
+  // state.html?state=oregon. Only known names, since this becomes a file name. The menu shows them in this order.
   const STATES = { california: "California", georgia: "Georgia", oregon: "Oregon", pennsylvania: "Pennsylvania", washington: "Washington",
-    "pyrenees-west": "Western Pyrenees, France", "pyrenees-center": "Central Pyrenees, France", "pyrenees-east": "Eastern Pyrenees, France",
-    gironde: "Gironde, France", "rhone-ain-isere": "Rhône, Ain and Isère (Lyon), France", alsace: "Alsace (Strasbourg), France",
-    "ille-et-vilaine": "Ille-et-Vilaine (Rennes), France",
+    alsace: "Alsace (Strasbourg), France", gironde: "Gironde (Bordeaux), France", "ille-et-vilaine": "Ille-et-Vilaine (Rennes), France",
     "loire-valley": "Loire valley (Angers to Orléans), France",
-    girona: "Girona, Spain",
-    liguria: "Liguria, Italy", piedmont: "Piedmont, Italy", "bologna-modena": "Bologna and Modena, Italy" };
+    "pyrenees-west": "Western Pyrenees, France", "pyrenees-center": "Central Pyrenees, France", "pyrenees-east": "Eastern Pyrenees, France",
+    "rhone-ain-isere": "Rhône, Ain and Isère (Lyon), France",
+    "bologna-modena": "Bologna and Modena, Italy", liguria: "Liguria, Italy", piedmont: "Piedmont (Turin), Italy",
+    girona: "Girona, Spain" };
   // Maps that were joined into the Pyrenees ones, so old links still work.
   const MOVED = { "haute-garonne": "pyrenees-center", "hautes-pyrenees-gers": "pyrenees-center", "ariege-aude-tarn": "pyrenees-east" };
   const wanted = new URLSearchParams(location.search).get("state");

@@ -64,6 +64,7 @@ th:first-child, td:first-child { text-align: left; }
 #regions .name { display: flex; justify-content: space-between; gap: .5rem; }
 #regions small { display: block; color: var(--ink-2); }
 #regions button[aria-pressed="true"] small { color: inherit; }
+#regions button.hover { border-color: var(--series-2); box-shadow: inset 4px 0 0 var(--series-2); }
 @media (max-width: 1000px) {
   .state main { grid-template-columns: minmax(0, 1fr); }
   .state #list { height: 320px; }
@@ -72,8 +73,8 @@ th:first-child, td:first-child { text-align: left; }
 .links button { padding: .15rem .55rem; font-size: 13px; }
 a { color: var(--series-1); }
 .ride { display: flex; justify-content: space-between; gap: .5rem; width: 100%; text-align: left; font-size: 13px; margin-top: .3rem; }
-#states { gap: 1rem; margin: .2rem 0 .5rem; }
-#states a[aria-current] { color: var(--ink); font-weight: 600; text-decoration: none; }
+#pick { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin: .5rem 0; }
+#pick select { max-width: 100%; }
 #choices { display: flex; flex-wrap: wrap; gap: .4rem 1.5rem; }
 th button { background: none; border: 0; padding: 0; font-weight: inherit; text-align: inherit; }
 th button:hover { color: var(--ink); text-decoration: underline; }

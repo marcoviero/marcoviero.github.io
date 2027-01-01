@@ -4,7 +4,7 @@ const CELL_STEPS = [0, .2, .4, .6, .8, .9, .95];
 const people = n => n < 100 ? "under 100 people" : Math.round(n / 100) * 100 >= 1e6
   ? (n / 1e6).toFixed(1) + " million people" : (Math.round(n / 100) * 100).toLocaleString("en-US") + " people";
 const state = { view: 0, gravel: false, region: null, cell: null, ride: [0, 0] };  // ride: which short and long one to draw
-let map, ready = false;
+let map, ready = false, hovered = null, overMap = false;  // hovered: the region under the pointer, in the list or on the map
 
 // Older data files have no gravel views, and one set of rough scores for all.
 const VIEW_NAMES = [...new Set(data.views.map(v => v.name))], HAS_GRAVEL = data.views.some(v => v.gravel);
@@ -20,7 +20,7 @@ const cellFeatures = () => ({ type: "FeatureCollection", features: data.cells.fl
   type: "Feature", geometry: { type: "Polygon", coordinates: [c.ring] },
   properties: { i, full: !!full(i), picked: i === state.cell, fill: color(score(i), CELL_STEPS) } }] : []) });
 const regionFeatures = () => ({ type: "FeatureCollection", features: view().regions.map((g, k) => ({
-  type: "Feature", geometry: g.outline, properties: { picked: k === state.region } })) });
+  type: "Feature", geometry: g.outline, properties: { k, picked: k === state.region } })) });
 const rideFeatures = () => ({ type: "FeatureCollection", features:
   (state.cell !== null && full(state.cell) ? full(state.cell).rides : []).map((list, k) => list[state.ride[k]]).flatMap((r, k) => r ? [{
     type: "Feature", properties: { long: k === 1 }, geometry: { type: "LineString", coordinates: decode(r.line) } }] : []) });
@@ -33,6 +33,9 @@ function addLayers() {
     "fill-color": ["get", "fill"], "fill-opacity": ["case", ["get", "full"], .8, .35] } });
   map.addLayer({ id: "region-line", type: "line", source: "regions", paint: {
     "line-color": css("--ink"), "line-width": ["case", ["get", "picked"], 3, 1] } });
+  const over = ["==", ["get", "k"], hovered ?? -1];
+  map.addLayer({ id: "hover-fill", type: "fill", source: "regions", filter: over, paint: { "fill-color": css("--series-2"), "fill-opacity": .3 } });
+  map.addLayer({ id: "hover-line", type: "line", source: "regions", filter: over, paint: { "line-color": css("--series-2"), "line-width": 3 } });
   map.addLayer({ id: "cell-line", type: "line", source: "cells", filter: ["get", "picked"],
     paint: { "line-color": css("--series-2"), "line-width": 3 } });
   for (const [id, long] of [["ride-long", true], ["ride-short", false]]) {
@@ -52,12 +55,27 @@ function fit(points, maxZoom) {
   map.fitBounds(box, { padding: 40, maxZoom, duration: calm() ? 0 : 800 });
 }
 
+// Light up a region in both the list and the map. From the map, also bring it into view in the list.
+function hover(k, fromMap = false) {
+  overMap = fromMap;
+  if (k === hovered) return;
+  hovered = k;
+  [...$("regions").children].forEach((li, n) => li.firstChild.classList.toggle("hover", n === k));
+  if (ready) for (const id of ["hover-fill", "hover-line"]) map.setFilter(id, ["==", ["get", "k"], k ?? -1]);
+  if (fromMap && k !== null) {
+    // Moves only the list. scrollIntoView could move the page as well.
+    const list = $("regions"), a = list.getBoundingClientRect(), b = list.children[k].getBoundingClientRect();
+    const by = b.top < a.top ? b.top - a.top : Math.max(0, b.bottom - a.bottom);
+    if (by) list.scrollBy({ top: by, behavior: calm() ? "auto" : "smooth" });
+  }
+}
+
 function pickRegion(k) {
   state.region = k; state.cell = null; update();
   fit(view().regions[k].cells.flatMap(i => data.cells[i].ring), 10.5);
 }
 function pickCell(i) {
-  $("tip").hidden = true;
+  $("tip").hidden = true; hover(null);
   state.ride = [0, 0];
   state.cell = i; state.region = full(i) ? full(i).region : null; update(); showCell(i);
 }
@@ -120,10 +138,14 @@ function detail() {
 }
 
 function lists() {
+  hover(null);
   $("regions").replaceChildren(...view().regions.map((g, k) => {
     const b = make("button", {}, make("span", { className: "name" }, g.name, make("b", { textContent: two(g.best) })),
       make("small", { textContent: g.reason }));
     b.setAttribute("aria-pressed", k === state.region); b.onclick = () => pickRegion(k);
+    b.onpointerenter = e => { if (e.pointerType !== "touch") hover(k); };  // a tap would leave it lit
+    b.onpointerleave = b.onblur = () => hover(null);
+    b.onfocus = () => { if (b.matches(":focus-visible")) hover(k); };
     return make("li", {}, b);
   }));
   table();
@@ -189,12 +211,19 @@ function update() {
   detail();
 }
 
-document.title = $("heading").textContent = "The best cycling in " + (STATE.startsWith("pyrenees-") ? "the " : "") + STATES[STATE];
+document.title = $("heading").textContent = "The best cycling in " + (/^(pyrenees-|loire-)/.test(STATE) ? "the " : "") + STATES[STATE];
+// One menu of every map. A European name ends with its country, which becomes its group.
+const groups = {};
 Object.entries(STATES).forEach(([id, name]) => {
-  const link = make("a", { href: "state.html?state=" + id, textContent: name });
-  if (id === STATE) link.setAttribute("aria-current", "page");
-  $("states").append(link);
+  const [place, country] = name.split(/, (?=[^,]*$)/);
+  const group = country ? "Europe: " + country : "USA";
+  groups[group] ??= make("optgroup", { label: group });
+  groups[group].append(make("option", { value: id, textContent: country ? place : name }));
 });
+$("place").append(...Object.values(groups));
+$("place").value = STATE;
+$("place").onchange = () => { location.search = "?state=" + $("place").value; };
+addEventListener("pageshow", () => { $("place").value = STATE; });  // after the browser's back button
 function choose(id, texts, change) {
   texts.forEach((text, k) => {
     const b = make("button", { textContent: text });
@@ -222,7 +251,10 @@ if (window.maplibregl) {
     map.getCanvas().style.cursor = "pointer";
     tip.textContent = `Near ${c.town}: ${two(score(i))}${full(i) ? "" : " (rough)"}, ${people(c.people)}`;
     tip.style.left = e.point.x + "px"; tip.style.top = e.point.y + "px"; tip.hidden = false;
+    hover(full(i) ? full(i).region : null, true);
   });
-  map.on("mouseleave", "cell-fill", () => { $("tip").hidden = true; map.getCanvas().style.cursor = ""; });
+  map.on("mouseleave", "cell-fill", () => {
+    if (overMap) hover(null);  // this comes late, when the pointer may already be on the list
+    $("tip").hidden = true; map.getCanvas().style.cursor = ""; });
   map.on("click", "cell-fill", e => pickCell(e.features[0].properties.i));
 } else $("map").textContent = "The map library couldn't load. The list and table still work.";
