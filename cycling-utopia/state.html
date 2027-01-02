@@ -59,6 +59,7 @@
     "pyrenees-west": "Western Pyrenees, France", "pyrenees-center": "Central Pyrenees, France", "pyrenees-east": "Eastern Pyrenees, France",
     "rhone-ain-isere": "Rhône, Ain and Isère (Lyon), France",
     "bologna-modena": "Bologna and Modena, Italy", liguria: "Liguria, Italy", piedmont: "Piedmont (Turin), Italy", rome: "Rome and the Castelli Romani, Italy",
+    "siena-florence": "Siena and Florence, Italy",
     girona: "Girona, Spain", lisbon: "Lisbon, Portugal" };
   // Maps that were joined into the Pyrenees ones, so old links still work.
   const MOVED = { "haute-garonne": "pyrenees-center", "hautes-pyrenees-gers": "pyrenees-center", "ariege-aude-tarn": "pyrenees-east" };
@@ -183,6 +184,18 @@
     document.getElementById("sources").textContent = "Also Direção-Geral do Território (laser heights, CC BY 4.0), parish boundaries © EuroGeographics (Eurostat, GISCO), "
       + "Copernicus Land Monitoring Service (CORINE Land Cover and tree cover), ESA WorldCover 2021 (© ESA WorldCover project, contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium, CC BY 4.0), "
       + "E-OBS from the Copernicus Climate Data Store and ECA&D (CC BY 4.0) and GHSL (European Commission, JRC). All were adapted.";
+  }
+  if (STATE === "siena-florence") {
+    document.getElementById("border").textContent = "These are the provinces of Siena and Florence, with all of Chianti, the Crete Senesi and the Val d'Orcia. Rides may cross into neighboring provinces and regions, but homes are only in those two. "
+      + "The scores shouldn't be compared with American ones yet: the maps used here miss more hedges and garden trees, and American weather leaves out wind. "
+      + "With 'Gravel is fine' chosen, rides may also use gravel roads, including the white roads of the Strade Bianche race. Gravel counts as no harder than pavement, and some of it may be rough. "
+      + "Small country roads are the least certain: about one in ten called paved may be gravel, and about a third of the paved ones are left out of paved rides. "
+      + "Traffic comes from counts on Tuscany's regional roads. Everywhere else it uses settings from France, which matched those counts but are unchecked on small roads. Most small country roads have no mapped speed limit, so a typical one is used. "
+      + "Around Monte Amiata another map of paved ground stands in for the usual one, which couldn't be downloaded. "
+      + "The climbing shown for rides is roughly 15% too high." + WIND + " It wasn't checked in Italy.";
+    document.getElementById("sources").textContent = "Also TINITALY 1.1 (INGV, CC BY 4.0), "
+      + "Copernicus Land Monitoring Service (CORINE Land Cover, tree cover and imperviousness), ESA WorldCover 2021 (© ESA WorldCover project, contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium, CC BY 4.0), "
+      + "E-OBS from the Copernicus Climate Data Store and ECA&D (CC BY 4.0), traffic counts from Regione Toscana (CC BY-SA), ISTAT (CC BY 4.0) and GHSL (European Commission, JRC). All were adapted.";
   }
   if (STATE === "piedmont") {
     document.getElementById("border").textContent = "Rides may cross into France, Switzerland and neighboring Italian regions, but homes are only in Piedmont. "
