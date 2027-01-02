@@ -58,7 +58,7 @@
     "loire-valley": "Loire valley (Angers to Orléans), France",
     "pyrenees-west": "Western Pyrenees, France", "pyrenees-center": "Central Pyrenees, France", "pyrenees-east": "Eastern Pyrenees, France",
     "rhone-ain-isere": "Rhône, Ain and Isère (Lyon), France",
-    "bologna-modena": "Bologna and Modena, Italy", liguria: "Liguria, Italy", piedmont: "Piedmont (Turin), Italy",
+    "bologna-modena": "Bologna and Modena, Italy", liguria: "Liguria, Italy", piedmont: "Piedmont (Turin), Italy", rome: "Rome and the Castelli Romani, Italy",
     girona: "Girona, Spain" };
   // Maps that were joined into the Pyrenees ones, so old links still work.
   const MOVED = { "haute-garonne": "pyrenees-center", "hautes-pyrenees-gers": "pyrenees-center", "ariege-aude-tarn": "pyrenees-east" };
@@ -161,6 +161,17 @@
     document.getElementById("sources").textContent = "Also IGN (RGE ALTI), "
       + "Copernicus Land Monitoring Service (CORINE Land Cover, tree cover and imperviousness), E-OBS from the Copernicus Climate Data Store and ECA&D (CC BY 4.0), "
       + "traffic counts from Maine-et-Loire and Loiret (Licence Ouverte) and Angers Loire Métropole (ODbL), geo.api.gouv.fr and GHSL (European Commission, JRC). All were adapted.";
+  }
+  if (STATE === "rome") {
+    document.getElementById("border").textContent = "This is the whole province of Rome, including the Castelli Romani. Rides may cross into neighboring provinces, but homes are only in the province of Rome. "
+      + "The scores shouldn't be compared with American ones yet: the maps used here miss more hedges and garden trees, and American weather leaves out wind. "
+      + "Traffic is unchecked: no open counts were found here. It uses settings from France, which came out about 40% too low on small streets in the city of Bologna, so streets in Rome may be busier than shown. "
+      + "Small country roads are the least certain: about one in ten called paved may be gravel. "
+      + "The usual map of paved ground couldn't be downloaded, so another one stands in for it. In tests elsewhere it changed scores by less than 0.01 on average, but it flattered some towns on the coast by up to 0.07. "
+      + "The climbing shown for rides is roughly 38% too high." + WIND + " It wasn't checked in Italy.";
+    document.getElementById("sources").textContent = "Also TINITALY 1.1 (INGV, CC BY 4.0), "
+      + "Copernicus Land Monitoring Service (CORINE Land Cover and tree cover), ESA WorldCover 2021 (© ESA WorldCover project, contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium, CC BY 4.0), "
+      + "E-OBS from the Copernicus Climate Data Store and ECA&D (CC BY 4.0), ISTAT (CC BY 4.0) and GHSL (European Commission, JRC). All were adapted.";
   }
   if (STATE === "piedmont") {
     document.getElementById("border").textContent = "Rides may cross into France, Switzerland and neighboring Italian regions, but homes are only in Piedmont. "
